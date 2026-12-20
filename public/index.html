@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="cyberpunk">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta name="description" content="AI Terms-of-Service & Privacy Decoder — plain-English risk score for data resale, arbitration traps, auto-renewals, and more." />
+<title>AI ToS Decoder — Consumer Protection</title>
+<link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+
+<header class="topbar">
+  <div class="brand">
+    <div class="logo" aria-hidden="true">⚖️</div>
+    <div>
+      <h1>AI ToS &amp; Privacy Decoder</h1>
+      <p class="tagline">Consumer protection · plain-English risk · zero fluff</p>
+    </div>
+  </div>
+  <div class="top-actions">
+    <button id="howBtn" class="btn ghost" type="button" title="Explain how this tool works">❓ How it works</button>
+    <button id="themeBtn" class="btn ghost" type="button" title="Switch between 15 themes">🎨 Theme</button>
+    <a class="btn donate" href="https://buy.stripe.com/9B64gz2sAffF1w2dyO4ko02" target="_blank" rel="noopener noreferrer" title="Support this project">💸 Donate</a>
+  </div>
+</header>
+
+<main class="app-grid">
+  <!-- INPUT PANEL -->
+  <section class="panel input-panel" aria-label="Document input and model settings">
+    <div class="panel-head">
+      <h2>1 · Paste the fine print</h2>
+      <div class="char-count" id="charCount">0 chars</div>
+    </div>
+
+    <textarea id="docText" placeholder="Paste a privacy policy, terms of service, signup terms, or EULA here…" spellcheck="false"></textarea>
+
+    <div class="quick-actions">
+      <button id="sampleBtn" class="btn small ghost" type="button">Load sample policy</button>
+      <button id="clearBtn" class="btn small ghost" type="button">Clear</button>
+      <label class="btn small ghost file-label" title="Upload a .txt file">
+        Upload .txt
+        <input type="file" id="fileInput" accept=".txt,.md,text/plain" />
+      </label>
+    </div>
+
+    <div class="panel-head">
+      <h2>2 · Choose your AI</h2>
+    </div>
+
+    <div class="field-grid">
+      <label>Provider
+        <select id="providerSelect" aria-label="AI provider"></select>
+      </label>
+
+      <label>Model
+        <input id="modelInput" list="modelList" placeholder="model name" autocomplete="off" spellcheck="false" />
+        <datalist id="modelList"></datalist>
+      </label>
+
+      <label id="baseUrlWrap">Base URL
+        <input id="baseUrlInput" type="url" placeholder="http://localhost:11434" spellcheck="false" />
+      </label>
+
+      <label id="apiKeyWrap">API key
+        <input id="apiKeyInput" type="password" placeholder="sk-…" autocomplete="off" spellcheck="false" />
+      </label>
+
+      <label>Proxy mode
+        <select id="proxyMode" aria-label="Request routing mode">
+          <option value="direct">Direct (browser → provider)</option>
+          <option value="local">Local proxy (server.py)</option>
+          <option value="custom">Custom prefix</option>
+        </select>
+      </label>
+
+      <label id="proxyCustomWrap" class="hidden">Custom proxy prefix
+        <input id="proxyCustom" type="url" placeholder="http://localhost:8080/proxy/{url}" spellcheck="false" />
+      </label>
+    </div>
+
+    <div class="provider-hint" id="providerHint"></div>
+
+    <div class="analyze-row">
+      <button id="analyzeBtn" class="btn primary" type="button">🔍 Decode this document</button>
+      <button id="refreshModelsBtn" class="btn ghost small" type="button" title="Try to list models from the provider">↻ Refresh models</button>
+    </div>
+
+    <div id="status" class="status" role="status" aria-live="polite"></div>
+  </section>
+
+  <!-- RESULTS PANEL -->
+  <section class="panel results-panel" aria-label="Risk report">
+    <div class="panel-head">
+      <h2>Risk report</h2>
+      <div id="riskBadge" class="risk-badge hidden">—</div>
+    </div>
+
+    <div id="emptyState" class="empty-state">
+      <div class="empty-icon" aria-hidden="true">🕵️</div>
+      <p>
+        Paste a document and hit <strong>Decode</strong>. The model will flag data-resale clauses,
+        arbitration traps, auto-renewals, surveillance, and more.
+      </p>
+      <p class="muted" style="font-size:0.74rem;">
+        No backend. No account. Your API key stays in this tab.
+      </p>
+    </div>
+
+    <div id="results" class="results hidden">
+      <div class="score-row">
+        <div class="score-ring" id="scoreRing" aria-label="Risk score">
+          <div class="score-inner">
+            <span id="scoreNum">0</span>
+            <small>/ 100</small>
+          </div>
+        </div>
+        <div class="summary-box">
+          <h3 id="riskLevelText">— RISK</h3>
+          <p id="summaryText"></p>
+        </div>
+      </div>
+
+      <div class="findings-head">
+        <h3>Findings</h3>
+        <button id="rawToggleBtn" class="btn tiny ghost" type="button">View raw JSON</button>
+      </div>
+
+      <div id="findingsList" class="findings-list"></div>
+      <pre id="rawJson" class="raw-json hidden"></pre>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <p>
+    Not legal advice. For important contracts, talk to a qualified attorney.
+    · <a href="https://buy.stripe.com/9B64gz2sAffF1w2dyO4ko02" target="_blank" rel="noopener noreferrer">Support this tool</a>
+  </p>
+</footer>
+
+<!-- HOW IT WORKS MODAL -->
+<div id="howModal" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="howTitle">
+  <div class="modal-card">
+    <div class="modal-head">
+      <h2 id="howTitle">How this decoder works</h2>
+      <button class="modal-close" data-close="howModal" type="button" aria-label="Close">✕</button>
+    </div>
+
+    <p class="muted">
+      A single-page consumer-protection tool. No backend database, no account, no tracking. Your
+      document text is sent only to the AI provider you select.
+    </p>
+
+    <div class="how-grid">
+      <div class="how-step">
+        <span>1</span>
+        <h3>Paste the document</h3>
+        <p>Drop in a privacy policy, terms of service, EULA, or signup flow. Nothing leaves your browser until you press Decode.</p>
+      </div>
+      <div class="how-step">
+        <span>2</span>
+        <h3>Pick any model</h3>
+        <p>Use Ollama locally for privacy, or connect OpenAI, Groq, OpenRouter, Anthropic, Gemini, DeepSeek, Mistral, and more.</p>
+      </div>
+      <div class="how-step">
+        <span>3</span>
+        <h3>The model reads like a consumer advocate</h3>
+        <p>The prompt asks for strict JSON: a 0–100 score, a plain-English summary, and findings with exact quotes.</p>
+      </div>
+      <div class="how-step">
+        <span>4</span>
+        <h3>You get a risk report</h3>
+        <p>Each finding is ranked by severity and explains what it means for your money, privacy, and legal rights.</p>
+      </div>
+    </div>
+
+    <h3>What the AI is asked to find</h3>
+    <p>
+      Data resale and third-party sharing · forced arbitration and class-action waivers ·
+      auto-renewal traps · surveillance and tracking · broad content licenses ·
+      unilateral changes · unlimited retention · hidden fees.
+    </p>
+
+    <h3>Risk score</h3>
+    <p>
+      <strong>0–30 low</strong> · <strong>31–60 medium</strong> · <strong>61–85 high</strong> ·
+      <strong>86–100 critical</strong>. The score is a signal, not a legal opinion.
+    </p>
+
+    <h3>Privacy</h3>
+    <p>
+      API keys are kept in memory only and are never saved. The document text is sent only to the
+      provider you choose. Ollama runs locally on your machine. Do not paste passwords, secrets, or
+      live credentials into a cloud model.
+    </p>
+
+    <h3>Local server &amp; proxy (Kali / VS Code)</h3>
+    <p>
+      <code>server/server.py</code> serves this page at <code>http://localhost:8000</code> and
+      exposes <code>/proxy?target=&lt;encoded-url&gt;</code>. Cloud providers usually block direct
+      browser calls with CORS; set <strong>Proxy mode</strong> to <strong>Local proxy</strong> and
+      the request is forwarded server-side. Ollama works directly from
+      <code>localhost</code>.
+    </p>
+
+    <p class="disclaimer">
+      This tool provides useful signal for personal decisions. It is not legal advice. For important
+      contracts, consult a qualified attorney.
+    </p>
+  </div>
+</div>
+
+<!-- THEME MODAL -->
+<div id="themeModal" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="themeTitle">
+  <div class="modal-card">
+    <div class="modal-head">
+      <h2 id="themeTitle">Pick a theme · 15 total</h2>
+      <button class="modal-close" data-close="themeModal" type="button" aria-label="Close">✕</button>
+    </div>
+    <p class="muted" style="font-size:0.78rem;margin-bottom:0.4rem;">
+      Themes are saved in localStorage. Click one to apply it instantly.
+    </p>
+    <div id="themeGrid" class="theme-grid"></div>
+  </div>
+</div>
+
+<script src="app.js"></script>
+<noscript>
+  <p style="padding:1rem;text-align:center;color:#ff4d4d;">
+    This tool needs JavaScript enabled.
+  </p>
+</noscript>
+</body>
+</html>
