@@ -40,6 +40,18 @@ sudo systemctl status ollama
 pkill -f "ollama serve"
 
 # Or kill any process with "ollama" in the name
+
+
+
+
+
+
+
+
+
+
+<img width="1920" height="1080" alt="Screenshot_2026-12-19_23_13_59" src="https://github.com/user-attachments/assets/ee746aa6-f96e-41c3-903f-3fc464e6864a" />
+
 pkill -i "ollama"
 
 # Find the PID listening on port 11434 and kill it
