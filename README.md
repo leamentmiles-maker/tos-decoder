@@ -11,11 +11,6 @@ No backend database. No account. Your API key stays in this tab.
 
 ---
 
-## 1. Install VS Code on Kali
-
-```bash
-curl -L -o /tmp/code.deb "https://code.visualstudio.com/sha/download?build=stable&os=linux-deb-x64"
-sudo apt install -y /tmp/code.deb
 
 cd ~/Desktop/tos-decoder
 
