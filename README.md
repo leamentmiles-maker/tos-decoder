@@ -11,6 +11,7 @@ No backend database. No account. Your API key stays in this tab.
 
 ---
 put commands below in a terminal
+
 curl -fsSL https://ollama.com/install.sh | sh
 
 ollama serve
